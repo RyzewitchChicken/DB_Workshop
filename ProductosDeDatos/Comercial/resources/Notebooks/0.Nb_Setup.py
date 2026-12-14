@@ -106,3 +106,5 @@ dbutils.fs.mkdirs("/Volumes//comercial/landing/archivos/ventas")
 
 # COMMAND ----------
 
+#%sql
+#DROP CATALOG comercial CASCADE;
