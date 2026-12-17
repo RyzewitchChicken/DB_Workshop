@@ -1,0 +1,46 @@
+resources:
+  jobs:
+    Job_Comercial:
+      name: Job_Comercial
+      email_notifications:
+        on_failure:
+          - e.baptistao56@gmail.com
+      trigger:
+        pause_status: PAUSED
+        periodic:
+          interval: 1
+          unit: DAYS
+      tasks:
+        - task_key: Bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/e.baptistao56@gmail.com/DB_Workshop/ProductosDeDatos/Comercial/resources/Notebooks/1.Nb_Bronce
+            source: WORKSPACE
+        - task_key: Silver_Clientes_SCD2
+          depends_on:
+            - task_key: Bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/e.baptistao56@gmail.com/DB_Workshop/ProductosDeDatos/Comercial/resources/Notebooks/2.1.Nb_Clientes_SCD2
+            source: WORKSPACE
+        - task_key: Silver_Productos_SCD2
+          depends_on:
+            - task_key: Bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/e.baptistao56@gmail.com/DB_Workshop/ProductosDeDatos/Comercial/resources/Notebooks/2.2.Nb_Plata_Productos_SCD2
+            source: WORKSPACE
+        - task_key: Silver_Ventas
+          depends_on:
+            - task_key: Silver_Clientes_SCD2
+            - task_key: Silver_Productos_SCD2
+          notebook_task:
+            notebook_path: /Workspace/Users/e.baptistao56@gmail.com/DB_Workshop/ProductosDeDatos/Comercial/resources/Notebooks/2.3.Nb_Plata_Ventas
+            source: WORKSPACE
+        - task_key: Gold_Comercial
+          depends_on:
+            - task_key: Silver_Ventas
+          notebook_task:
+            notebook_path: /Workspace/Users/e.baptistao56@gmail.com/DB_Workshop/ProductosDeDatos/Comercial/resources/Notebooks/3.Nb_Oro
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/e.baptistao56@gmail.com/DB_Workshop/ProductosDeDatos/Comercial/resources

@@ -3,6 +3,11 @@
 # [tool.databricks.environment]
 # environment_version = "6"
 # ///
+# MAGIC %md
+# MAGIC ## Procesa archivos con esquema definido. Guarda cada ingesta en checkpoints - Evita sobrelectura de archivos previos
+
+# COMMAND ----------
+
 from pyspark.sql import functions as F
 from pyspark.sql.types import StructType, StructField, StringType
 lecturas_schema = StructType([
@@ -21,12 +26,6 @@ StructField('humedad',StringType(),nullable=True)
 .trigger(availableNow=True)
 .toTable("telemetria.bronce.lecturas")
 .awaitTermination())
-
-# COMMAND ----------
-
-# MAGIC %sql
-# MAGIC drop volume telemetria.bronce.checkpoints;
-# MAGIC drop volume telemetria.plata.checkpoints;
 
 # COMMAND ----------
 

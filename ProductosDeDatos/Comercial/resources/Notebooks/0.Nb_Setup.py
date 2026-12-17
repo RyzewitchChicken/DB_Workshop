@@ -3,6 +3,14 @@
 # [tool.databricks.environment]
 # environment_version = "6"
 # ///
+# MAGIC %md
+# MAGIC ## Configuracion
+# MAGIC ### Crea CATALOG Comercial, Schemas de capa Bronce/Plata/Oro
+# MAGIC ### Volumen de llegada de archivos para Clientes/Producots/Ventas
+# MAGIC ### Crea tablas bronce para cada estructura de negocio y tablas plata SCD2
+
+# COMMAND ----------
+
 # MAGIC
 # MAGIC %sql
 # MAGIC CREATE CATALOG IF NOT EXISTS comercial
