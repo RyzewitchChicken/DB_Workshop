@@ -1,0 +1,452 @@
+{
+  "datasets": [
+    {
+      "name": "05d533a6",
+      "displayName": "clientes_top",
+      "config": {
+        "version": "1.1",
+        "source": "comercial.oro.clientes_top",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "13155034",
+      "displayName": "ranking_productos",
+      "config": {
+        "version": "1.1",
+        "source": "comercial.oro.ranking_productos",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    },
+    {
+      "name": "01439c6c",
+      "displayName": "ventas_diarias",
+      "config": {
+        "version": "1.1",
+        "source": "comercial.oro.ventas_diarias",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ],
+        "measures": [
+          {
+            "name": "count",
+            "expr": "COUNT(*)",
+            "comment": "Represents the total number of rows in the dataset. Use this measure to count all",
+            "displayName": "Count"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "15a92492",
+      "displayName": "Comercial Dashboard",
+      "layout": [
+        {
+          "widget": {
+            "name": "lista-productos-unidades-vendidas",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "13155034",
+                  "fields": [
+                    {
+                      "name": "sum(monto_total)",
+                      "expression": "SUM(`monto_total`)"
+                    },
+                    {
+                      "name": "sum(unidades)",
+                      "expression": "SUM(`unidades`)"
+                    },
+                    {
+                      "name": "Nombre",
+                      "expression": "`Nombre`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Lista de Productos por unidades vendidas",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(unidades)",
+                  "displayName": "Unidades",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "Nombre",
+                  "displayName": "Producto",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                },
+                "extra": [
+                  {
+                    "fieldName": "sum(monto_total)",
+                    "displayName": "Monto"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "resumen-ventas-dia-monto-vendido",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "01439c6c",
+                  "fields": [
+                    {
+                      "name": "daily(FechaVenta)",
+                      "expression": "DATE_TRUNC(\"DAY\", `FechaVenta`)"
+                    },
+                    {
+                      "name": "sum(unidades)",
+                      "expression": "SUM(`unidades`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Resumen de unidades vendidas por día ",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "mark": {
+                "colors": [
+                  {
+                    "themeColorType": "visualizationColors",
+                    "position": 1
+                  }
+                ],
+                "lineShape": "linear"
+              },
+              "widgetType": "line",
+              "encodings": {
+                "x": {
+                  "fieldName": "daily(FechaVenta)",
+                  "displayName": "Fecha de Venta",
+                  "scale": {
+                    "type": "temporal"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(unidades)",
+                  "displayName": "Unidades Vendidas",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 3,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "total-ventas-noviembre",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "01439c6c",
+                  "fields": [
+                    {
+                      "name": "monthly(FechaVenta)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `FechaVenta`)"
+                    },
+                    {
+                      "name": "sum(unidades)",
+                      "expression": "SUM(`unidades`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "DATE_TRUNC(\"MONTH\", `FechaVenta`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Número Ventas ",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(unidades)"
+                },
+                "period": {
+                  "fieldName": "monthly(FechaVenta)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "f169df76",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "01439c6c",
+                  "fields": [
+                    {
+                      "name": "monthly(FechaVenta)",
+                      "expression": "DATE_TRUNC(\"MONTH\", `FechaVenta`)"
+                    },
+                    {
+                      "name": "sum(monto_total)",
+                      "expression": "SUM(`monto_total`)"
+                    }
+                  ],
+                  "disaggregated": false,
+                  "orders": [
+                    {
+                      "direction": "DESC",
+                      "expression": "DATE_TRUNC(\"MONTH\", `FechaVenta`)"
+                    }
+                  ]
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Total Ventas ",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "sum(monto_total)"
+                },
+                "period": {
+                  "fieldName": "monthly(FechaVenta)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 4,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "0b1726f9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "05d533a6",
+                  "fields": [
+                    {
+                      "name": "countdistinct(ClienteID)",
+                      "expression": "COUNT(DISTINCT `ClienteID`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Clientes Únicos",
+                  "fields": []
+                }
+              },
+              "version": 2,
+              "widgetType": "counter",
+              "encodings": {
+                "value": {
+                  "fieldName": "countdistinct(ClienteID)"
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 8,
+            "y": 0,
+            "width": 4,
+            "height": 3
+          }
+        },
+        {
+          "widget": {
+            "name": "resumen-compras-ciudad",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "05d533a6",
+                  "fields": [
+                    {
+                      "name": "sum(compras)",
+                      "expression": "SUM(`compras`)"
+                    },
+                    {
+                      "name": "ciudad_vigente",
+                      "expression": "`ciudad_vigente`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Resumen de compras por ciudad",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(compras)",
+                  "displayName": "Número de compras",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "ciudad_vigente",
+                  "displayName": "CIudad",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "label": {
+                  "show": true
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 9,
+            "width": 12,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
